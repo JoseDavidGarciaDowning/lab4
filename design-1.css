@@ -1,0 +1,112 @@
+/* Reset básico */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #ebebeb; /* Fondo claro externo */
+}
+
+/* Contenedor tipo tarjeta que contiene el grid, replicando la sombra de la imagen */
+.wrapper {
+    max-width: 1000px; /* Ancho máximo para la vista desktop */
+    margin: 0 auto;
+    padding: 40px 20px; /* Espaciado externo */
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+/* El contenedor principal con CSS Grid */
+.grid-container {
+    display: grid;
+    background-color: white;
+    padding: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Sombra exterior como la imagen */
+    height: 100%;
+    box-sizing: border-box;
+    gap: 5px; /* Líneas blancas de separación entre secciones */
+
+    /* Configuración para Móvil (por defecto): 
+       1 columna y las filas acomodan su contenido, pero el artículo toma más espacio */
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 4fr 1fr 1fr 1fr;
+    grid-template-areas:
+        "header"
+        "article"
+        "nav"
+        "aside"
+        "footer";
+}
+
+/* Estilos básicos de cada sección */
+.box {
+    padding: 10px 15px;
+    color: #ffffff;
+    font-size: 1.1rem;
+    box-sizing: border-box;
+}
+
+/* Colores específicos que replican diseño */
+.header {
+    grid-area: header;
+    background-color: #006eb8; /* Azul oscuro */
+}
+
+.nav {
+    grid-area: nav;
+    background-color: #00adef; /* Azul claro */
+}
+
+.article {
+    grid-area: article;
+    background-color: #b3b3b3; /* Gris */
+    /* En el mock la letra es un poco más clara o blanca también */
+}
+
+.aside {
+    grid-area: aside;
+    background-color: #00adef; /* Azul claro */
+}
+
+.footer {
+    grid-area: footer;
+    background-color: #006eb8; /* Azul oscuro */
+}
+
+/* Pantallas más grandes (Desktop, e.g. tablets y PCs) */
+@media (min-width: 768px) {
+    .grid-container {
+        /* 3 columnas */
+        grid-template-columns: 200px 1fr 200px;
+        
+        /* 3 filas, la primera y la última toman el mismo espacio (80px),
+           y lo que sobra lo toma la fila del medio (1fr) */
+        grid-template-rows: 80px 1fr 80px; 
+        
+        /* Layout para pantalla grande */
+        grid-template-areas:
+            "header header header"
+            "nav article aside"
+            "footer footer footer";
+    }
+}
+
+/* Botón flotante */
+.floating-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #006eb8; /* Azul oscuro */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: background-color 0.3s;
+}
+
+.floating-btn:hover {
+    background-color: #00adef; /* Azul claro */
+}
